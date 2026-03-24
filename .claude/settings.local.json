@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__serena__list_dir",
+      "Bash(dir /b apps packages services)",
+      "Bash(dir /b docs)",
+      "Bash(dir /b appsjcj-mgrsrc)",
+      "Bash(npx vue-tsc:*)"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@repo/shared-utils",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "lint": "biome lint --config-path ./biome.json .",
+    "typecheck": "echo \"No typecheck for @repo/shared-utils\"",
+    "build": "node -e \"const fs=require('node:fs');fs.mkdirSync('dist',{recursive:true});fs.copyFileSync('index.js','dist/index.js');fs.copyFileSync('index.d.ts','dist/index.d.ts');\"",
+    "test": "echo \"No tests for @repo/shared-utils\"",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
+  }
+}

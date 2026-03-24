@@ -1,0 +1,56 @@
+{
+  "name": "honglanqishi-frontend-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "packageManager": "pnpm@10.0.0",
+  "engines": {
+    "node": ">=20.10.0",
+    "pnpm": ">=10.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "es5-ext",
+      "esbuild",
+      "sharp",
+      "vue-demi",
+      "vue-echarts"
+    ]
+  },
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build --filter=@apps/jcj-mgr --filter=@apps/gendan-client",
+    "build:full": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck --filter=@apps/jcj-mgr --filter=@apps/gendan-client",
+    "typecheck:full": "turbo run typecheck",
+    "test": "turbo run test",
+    "clean": "turbo run clean",
+    "check": "pnpm lint && pnpm typecheck && pnpm build",
+    "check:full": "pnpm lint && pnpm typecheck:full && pnpm build:full",
+    "format": "biome check --write .",
+    "format:check": "biome check .",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "changeset publish",
+    "prepare": "husky",
+    "commitlint": "commitlint --from=HEAD~1 --to=HEAD",
+    "dev:jcj": "pnpm --filter @apps/jcj-mgr dev",
+    "dev:naotu": "pnpm --filter @naotu/frontend dev",
+    "dev:gendan": "pnpm --filter @apps/gendan-client dev"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,json,md,yml,yaml}": [
+      "biome check --write --no-errors-on-unmatched"
+    ]
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.6",
+    "@commitlint/cli": "^19.8.1",
+    "@commitlint/config-conventional": "^19.8.1",
+    "@changesets/changelog-github": "^0.6.0",
+    "@changesets/cli": "^2.30.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.6",
+    "turbo": "^2.8.16"
+  }
+}
